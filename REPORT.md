@@ -1,4 +1,4 @@
-# Assignment 2: *the name of your group*
+# Assignment 2: *Group 66*
 
 <!--
 The group's report: 1–2 pages, in your own words. Keep the headings, and replace each comment with your text.
@@ -8,17 +8,36 @@ each phase asks you to note down.
 
 | Member | Part |
 |---|---|
-| *name* | *scoring, game or app* |
-| *name* | |
-| *name* | |
+| *Kim* | *scoring, game or app* |
+| *Keylie* | |
+| *Albin* | |
 
 ## What we found
-
 <!--
 Phase 1. The code as you got it: the four layers (scoring, dice, state, user interface) and where in the code each
 one is, the smells you found (by name, with the line), what makes the code hard to test, and
 the bugs you found by playing and by reading.
 -->
+### The four layers
+- Scoring line 238-284, 2 methods
+- Dice line 149-175, 2 methods
+- Game state, methods: new_game()
+- User interface
+### Code smells
+- many if statements line 150-260
+- many nested decisions line 107-115
+- functions with many responsibilities line 177-236, 238-281, 286-342
+### What makes the code hard to test
+- many behavioural dependencies 
+### Bugs found
+When we started playing we soon noticed several bugs. First one we noticed was that when getting exactly 63 points, you did not get the bonus points. According to rules we were supossed to get 50 bonus points from 63 score and up, from the ipper level. But if you land exactly on 63, you do not get the bonus points. 
+
+When getting 2 pairs in a dice roll, the "One pair" category defaults to the low pair, instead of the highest. 
+
+When holding all dice, we can still do 2 more ghost rolls. 
+
+Once finishing a game, we can press "n" for a new game, but "q" for quit doesnt work. 
+
 
 ## How we worked
 
