@@ -20,6 +20,7 @@
 # - [ ] Player cannot hold dice after using all three rolls.
 
 # 3. Holding dice
+# - [X] Player cannot hold dice before first roll
 # - [ ] Player can hold one die.
 # - [ ] Player can release a previously held die.
 # - [ ] Player can hold all five dice.
@@ -139,7 +140,7 @@
 # - [ ] Player presses q on the end screen and quits instead of starting a new game.
 
 
-from helper import choose, roll
+from helper import choose, hold, roll
 
 
 def test_a_roll_scored_as_chance(play):
@@ -174,3 +175,10 @@ def test_player_rolls_all_five_dice_three_times(play):
     assert screen.status == "Choose a category and press enter."
     assert screen.dice == [1, 2, 3, 4, 5]
 
+# 3. Holding dice
+def test_player_cannot_hold_dice_before_first_roll(play):
+    screen = play([1, 2, 3, 4, 5], hold(1, 2, 3, 4, 5))
+
+    assert "Round 1 of 15" and "Rolls ● ● ●" in screen.info
+    assert screen.status == "Roll the dice first."
+    assert screen.dice == [0, 0, 0, 0, 0]
