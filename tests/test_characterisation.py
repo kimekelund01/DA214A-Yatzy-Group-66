@@ -23,7 +23,7 @@
 # - [X] Player cannot hold dice before first roll
 # - [ ] Player can hold one die.
 # - [ ] Player can release a previously held die.
-# - [ ] Player can hold all five dice.
+# - [X] Player can hold all five dice.
 # - [ ] Player can hold and release multiple dice independently.
 # - [ ] Player cannot change held dice after the third roll.
 
@@ -182,3 +182,12 @@ def test_player_cannot_hold_dice_before_first_roll(play):
     assert "Round 1 of 15" and "Rolls ● ● ●" in screen.info
     assert screen.status == "Roll the dice first."
     assert screen.dice == [0, 0, 0, 0, 0]
+
+def test_player_can_hold_all_five_dice_after_one_roll(play):
+    screen = play([1, 2, 3, 4, 5], roll() +  hold(1, 2, 3, 4, 5))
+
+    assert screen.dice == [1, 2, 3, 4, 5]
+    assert screen.held == [True, True, True, True, True]
+    assert "Rolls ● ● ○" in screen.info
+    assert screen.status == ""
+    
