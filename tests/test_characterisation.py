@@ -91,7 +91,7 @@
 # - [ ] Five identical dice give 50 points for Yatzy.
 
 # 7. Scorecard and score validation
-# - [ ] All category scores are added to the total score.
+# - [x] All category scores are added to the total score.
 # - [ ] A category cannot be scored more than once.
 # - [ ] Player can score zero points in a category.
 # - [ ] Player cannot select Sum as a scoring category.
@@ -152,6 +152,7 @@ def test_a_roll_scored_as_chance(play):
     assert screen.status == "Chance: 15 points."
     assert "Round 2 of 15" in screen.info
 
+
 # 1. Game initialization and state
 def test_game_starts_with_a_score_of_0(play):
     screen = play([], [])
@@ -159,9 +160,11 @@ def test_game_starts_with_a_score_of_0(play):
     assert screen.scores["Total"] == "0"
     assert "Round 1 of 15" in screen.info
 
+
 def test_game_starts_at_round_1_with_three_rolls(play):
     screen = play([], [])
     assert "Round 1 of 15" in screen.info
+
 
 # 2. Rolling dice
 def test_player_rolls_all_five_dice_ones(play):
@@ -171,6 +174,7 @@ def test_player_rolls_all_five_dice_ones(play):
     assert screen.status == "Hold dice with 1-5 and roll again, or score."
     assert screen.dice == [1, 2, 3, 4, 5]
 
+
 def test_player_rolls_all_five_dice_three_times(play):
     screen = play([1, 2, 3, 4, 5] * 3, roll() * 3)
 
@@ -178,6 +182,7 @@ def test_player_rolls_all_five_dice_three_times(play):
     assert "○ ○ ○" in screen.info
     assert screen.status == "Choose a category and press enter."
     assert screen.dice == [1, 2, 3, 4, 5]
+
 
 # 3. Holding dice
 def test_player_cannot_hold_dice_before_first_roll(play):
@@ -187,14 +192,15 @@ def test_player_cannot_hold_dice_before_first_roll(play):
     assert screen.status == "Roll the dice first."
     assert screen.dice == [0, 0, 0, 0, 0]
 
+
 def test_player_can_hold_all_five_dice_after_one_roll(play):
-    screen = play([1, 2, 3, 4, 5], roll() +  hold(1, 2, 3, 4, 5))
+    screen = play([1, 2, 3, 4, 5], roll() + hold(1, 2, 3, 4, 5))
 
     assert screen.dice == [1, 2, 3, 4, 5]
     assert screen.held == [True, True, True, True, True]
     assert "Rolls ● ● ○" in screen.info
     assert screen.status == ""
-    
+
 
 # 5. Upper section scoring
 @pytest.mark.parametrize(
@@ -212,3 +218,15 @@ def test_upper_section_scoring(play, category, dice, expected):
     screen = play(dice, roll() + choose(category))
 
     assert screen.scores[category] == str(expected)
+
+
+# 7. Scorecard and score validation
+def test_all_category_scores_added_to_total_score(play):
+    screen = play(
+        [1, 1, 2, 3, 4] + [2, 2, 3, 4, 5],
+        roll() + choose("Ones") + roll() + choose("Twos"),
+    )
+
+    assert screen.scores["Ones"] == "2"
+    assert screen.scores["Twos"] == "4"
+    assert screen.scores["Total"] == "6"
