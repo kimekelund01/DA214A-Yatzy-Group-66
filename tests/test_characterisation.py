@@ -78,8 +78,8 @@
 # - [X] Four identical dice give points for Four of a kind (parameterize: 1–6).
 # - [ ] Five identical dice give points for Four of a kind.
 # Straights
-# - [ ] Dice showing 1, 2, 3, 4, 5 give 15 points for Small straight.
-# - [ ] Dice showing 2, 3, 4, 5, 6 give 20 points for Large straight.
+# - [X] Dice showing 1, 2, 3, 4, 5 give 15 points for Small straight.
+# - [X] Dice showing 2, 3, 4, 5, 6 give 20 points for Large straight.
 # - [ ] Small straight with a duplicate value is tested.
 # - [ ] Large straight with a duplicate value is tested.
 # Full house
@@ -257,3 +257,13 @@ def test_two_pairs_give_correct_points(play, dice, expected):
     screen = play(dice, roll() + choose("Two pairs"))
 
     assert screen.scores["Two pairs"] == str(expected)
+
+def test_dice_showing_1_to_5_give_15_points_for_small_straight(play):
+    screen = play([1, 2, 3, 4, 5], roll() + choose("Small straight"))
+
+    assert screen.scores["Small straight"] == "15"
+
+def test_dice_showing_2_to_6_give_20_points_for_large_straight(play):
+    screen = play([2, 3, 4, 5, 6], roll() + choose("Large straight"))
+
+    assert screen.scores["Large straight"] == "20"
