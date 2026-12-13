@@ -152,6 +152,7 @@ def test_a_roll_scored_as_chance(play):
     assert screen.status == "Chance: 15 points."
     assert "Round 2 of 15" in screen.info
 
+
 # 1. Game initialization and state
 def test_game_starts_with_a_score_of_0(play):
     screen = play([], [])
@@ -162,6 +163,7 @@ def test_game_starts_with_a_score_of_0(play):
 def test_game_starts_at_round_1_with_three_rolls(play):
     screen = play([], [])
     assert "Round 1 of 15" in screen.info
+
 
 # 2. Rolling dice
 def test_player_rolls_all_five_dice_ones(play):
@@ -179,6 +181,7 @@ def test_player_rolls_all_five_dice_three_times(play):
     assert screen.status == "Choose a category and press enter."
     assert screen.dice == [1, 2, 3, 4, 5]
 
+
 # 3. Holding dice
 def test_player_cannot_hold_dice_before_first_roll(play):
     screen = play([1, 2, 3, 4, 5], hold(1, 2, 3, 4, 5))
@@ -194,7 +197,7 @@ def test_player_can_hold_all_five_dice_after_one_roll(play):
     assert screen.held == [True, True, True, True, True]
     assert "Rolls ● ● ○" in screen.info
     assert screen.status == ""
-    
+
 
 # 5. Upper section scoring
 @pytest.mark.parametrize(
@@ -213,6 +216,7 @@ def test_upper_section_scoring(play, category, dice, expected):
 
     assert screen.scores[category] == str(expected)
 
+
 # 6. Lower section scoring
 @pytest.mark.parametrize(
     "category, dice, expected",
@@ -229,3 +233,8 @@ def test_two_identical_dice_give_points_for_one_pair(play, category, dice, expec
     screen = play(dice, roll() + choose(category))
 
     assert screen.scores[category] == str(expected)
+
+def test_two_different_pairs_give_points_for_one_pair(play):
+    screen = play([6, 6, 2, 1, 1], roll() + choose("One pair"))
+
+    assert screen.scores["One pair"] == "2"
