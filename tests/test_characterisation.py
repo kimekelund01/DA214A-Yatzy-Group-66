@@ -86,7 +86,7 @@
 # - [X] Two dice of one value and three of another give points for Full house.
 # - [ ] Five identical dice are tested in Full house.
 # Chance
-# - [ ] Chance adds up the values of all five dice.
+# - [X] Chance adds up the values of all five dice.
 # Yatzy
 # - [X] Five identical dice give 50 points for Yatzy.
 
@@ -272,3 +272,8 @@ def test_two_dice_of_one_value_and_three_of_another_give_points_for_full_house(p
     screen = play([2, 2, 4, 4, 4], roll() + choose("Full house"))
 
     assert screen.scores["Full house"] == "16"
+
+def test_chance_adds_up_the_values_of_all_five_dice(play):
+    screen = play([1, 4, 6, 4, 5], roll() + choose("Chance"))
+
+    assert screen.scores["Chance"] == "20"
