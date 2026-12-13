@@ -93,7 +93,7 @@
 # 7. Scorecard and score validation
 # - [x] All category scores are added to the total score.
 # - [ ] A category cannot be scored more than once.
-# - [ ] Player can score zero points in a category.
+# - [x] Player can score zero points in a category.
 # - [ ] Player cannot select Sum as a scoring category.
 # - [ ] Player cannot select Bonus as a scoring category.
 # - [ ] Player cannot select Total as a scoring category.
@@ -230,3 +230,10 @@ def test_all_category_scores_added_to_total_score(play):
     assert screen.scores["Ones"] == "2"
     assert screen.scores["Twos"] == "4"
     assert screen.scores["Total"] == "6"
+
+
+def test_player_can_score_zero_points_in_a_category(play):
+    screen = play([2, 3, 4, 5, 6], roll() + choose("Ones"))
+
+    assert screen.scores["Ones"] == "0"
+    assert screen.scores["Total"] == "0"
