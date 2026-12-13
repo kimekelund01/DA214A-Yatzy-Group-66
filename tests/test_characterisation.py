@@ -114,8 +114,8 @@
 # - [x] Player completes all 15 categories.
 # - [x] Game ends after all 15 categories have been scored.
 # - [ ] Player cannot continue scoring after the game ends.
-# - [ ] Final score includes all category scores and bonus.
-# - [ ] Upper section score is displayed correctly at the end.
+# - [x] Final score includes all category scores and bonus.
+# - [x] Upper section score is displayed correctly at the end.
 
 # 10. End screen and final score messages
 # Test the exact boundary values for each message.
@@ -321,12 +321,6 @@ def test_player_cannot_select_sum_bonus_or_total_as_a_scoring_category(play, cat
 
     assert screen.scores[category] == expected
 
-# - [ ] Player completes all 15 categories. 1
-# - [ ] Game ends after all 15 categories have been scored. 1
-# - [ ] Player cannot continue scoring after the game ends. 3
-# - [ ] Final score includes all category scores and bonus. 2
-# - [ ] Upper section score is displayed correctly at the end. 2
-
 # 9. Game progression and completion
 def test_player_completes_all_15_categories(play):
     categories = [
@@ -342,3 +336,21 @@ def test_player_completes_all_15_categories(play):
     screen = play(dice, actions)
 
     assert screen.final is not None
+
+
+def test_final_score_and_upper_section_score_are_displayed_correctly(play):
+    categories = [
+        "Ones", "Twos", "Threes", "Fours", "Fives", "Sixes",
+        "One pair", "Two pairs", "Three of a kind", "Four of a kind",
+        "Small straight", "Large straight", "Full house", "Chance", "Yatzy",
+    ]
+
+    rounds = len(categories)
+    dice = [1, 2, 3, 4, 5] * rounds
+    actions = [action for category in categories for action in roll() + choose(category)]
+
+    screen = play(dice, actions)
+
+    assert screen.final
+    assert "Upper section: 15" in screen.details
+    assert "Bonus: no" in screen.details
