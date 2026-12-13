@@ -83,7 +83,7 @@
 # - [ ] Small straight with a duplicate value is tested.
 # - [ ] Large straight with a duplicate value is tested.
 # Full house
-# - [ ] Two dice of one value and three of another give points for Full house.
+# - [X] Two dice of one value and three of another give points for Full house.
 # - [ ] Five identical dice are tested in Full house.
 # Chance
 # - [ ] Chance adds up the values of all five dice.
@@ -267,3 +267,8 @@ def test_dice_showing_2_to_6_give_20_points_for_large_straight(play):
     screen = play([2, 3, 4, 5, 6], roll() + choose("Large straight"))
 
     assert screen.scores["Large straight"] == "20"
+
+def test_two_dice_of_one_value_and_three_of_another_give_points_for_full_house(play):
+    screen = play([2, 2, 4, 4, 4], roll() + choose("Full house"))
+
+    assert screen.scores["Full house"] == "16"
