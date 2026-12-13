@@ -102,8 +102,8 @@
 # - [ ] Scorecard updates correctly after scoring a category.
 
 # 8. Upper section sum and bonus
-# - [ ] Upper section score of 62 does not give a bonus.
-# - [ ] Upper section score of exactly 63 is tested.
+# - [X] Upper section score of 62 does not give a bonus.
+# - [X] Upper section score of exactly 63 is tested.
 # - [ ] Upper section score of 64 gives a 50-point bonus.
 # - [ ] Upper section score of more than 63 gives a 50-point bonus.
 # - [ ] Bonus is included in the total score.
@@ -320,3 +320,53 @@ def test_player_cannot_select_sum_bonus_or_total_as_a_scoring_category(play, cat
     screen = play([1, 2, 3, 4, 5], roll() + choose(category))
 
     assert screen.scores[category] == expected
+
+
+# 8. Upper section sum and bonus
+def test_upper_section_score_of_62_does_not_give_a_bonus(play):
+    dice = (
+        [6, 6, 6, 6, 6]
+        + [6, 6, 6, 6, 6]
+        + [6, 6, 6, 6, 6]
+        + [4, 4, 4, 3, 3]
+        + [5, 5, 5, 5, 1]
+        + [6, 6, 6, 6, 6]
+    )
+
+    keys = (
+        roll() + choose("Ones")
+        + roll() + choose("Twos")
+        + roll() + choose("Threes")
+        + roll() + choose("Fours")
+        + roll() + choose("Fives")
+        + roll() + choose("Sixes")
+    )
+
+    screen = play(dice, keys)
+
+    assert screen.scores["Sum"] == "62"
+    assert screen.scores["Bonus"] == ""
+
+def test_upper_section_score_of_63_does_not_give_a_bonus(play):
+    dice = (
+        [1, 6, 6, 6, 6]
+        + [6, 6, 6, 6, 6]
+        + [6, 6, 6, 6, 6]
+        + [4, 4, 4, 3, 3]
+        + [5, 5, 5, 5, 1]
+        + [6, 6, 6, 6, 6]
+    )
+    
+    keys = (
+        roll() + choose("Ones")
+        + roll() + choose("Twos")
+        + roll() + choose("Threes")
+        + roll() + choose("Fours")
+        + roll() + choose("Fives")
+        + roll() + choose("Sixes")
+    )
+
+    screen = play(dice, keys)
+
+    assert screen.scores["Sum"] == "63"
+    assert screen.scores["Bonus"] == ""
