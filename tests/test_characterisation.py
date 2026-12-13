@@ -61,7 +61,7 @@
 
 # 6. Lower section scoring
 # One pair
-# - [ ] Two identical dice give points for One pair (parameterize: 1–6).
+# - [X] Two identical dice give points for One pair (parameterize: 1–6).
 # - [ ] Three identical dice give points for One pair.
 # - [ ] Four identical dice give points for One pair.
 # - [ ] Two different pairs give points for One pair.
@@ -209,6 +209,23 @@ def test_player_can_hold_all_five_dice_after_one_roll(play):
     ],
 )
 def test_upper_section_scoring(play, category, dice, expected):
+    screen = play(dice, roll() + choose(category))
+
+    assert screen.scores[category] == str(expected)
+
+# 6. Lower section scoring
+@pytest.mark.parametrize(
+    "category, dice, expected",
+    [
+        ("One pair", [1, 1, 3, 4, 5], 2),
+        ("One pair", [2, 2, 3, 4, 5], 4),
+        ("One pair", [3, 3, 4, 5, 6], 6),
+        ("One pair", [4, 4, 5, 6, 1], 8),
+        ("One pair", [5, 5, 6, 1, 2], 10),
+        ("One pair", [6, 6, 1, 2, 3], 12),
+    ],
+)
+def test_two_identical_dice_give_points_for_one_pair(play, category, dice, expected):
     screen = play(dice, roll() + choose(category))
 
     assert screen.scores[category] == str(expected)
