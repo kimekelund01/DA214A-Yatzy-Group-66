@@ -104,9 +104,9 @@
 # 8. Upper section sum and bonus
 # - [X] Upper section score of 62 does not give a bonus.
 # - [X] Upper section score of exactly 63 is tested.
-# - [ ] Upper section score of 64 gives a 50-point bonus.
-# - [ ] Upper section score of more than 63 gives a 50-point bonus.
-# - [ ] Bonus is included in the total score.
+# - [X] Upper section score of 64 gives a 50-point bonus.
+# - [X] Upper section score of more than 63 gives a 50-point bonus.
+# - [X] Bonus is included in the total score.
 # - [ ] Bonus is displayed correctly on the scorecard.
 # - [ ] Bonus is displayed correctly on the end screen.
 
@@ -370,3 +370,29 @@ def test_upper_section_score_of_63_does_not_give_a_bonus(play):
 
     assert screen.scores["Sum"] == "63"
     assert screen.scores["Bonus"] == ""
+
+def test_upper_section_score_of_64_do_give_a_50_point_bonus(play):
+    dice = (
+        [1, 1, 6, 6, 6]
+        + [6, 6, 6, 6, 6]
+        + [6, 6, 6, 6, 6]
+        + [4, 4, 4, 3, 3]
+        + [5, 5, 5, 5, 1]
+        + [6, 6, 6, 6, 6]
+    )
+    
+    keys = (
+        roll() + choose("Ones")
+        + roll() + choose("Twos")
+        + roll() + choose("Threes")
+        + roll() + choose("Fours")
+        + roll() + choose("Fives")
+        + roll() + choose("Sixes")
+    )
+
+    screen = play(dice, keys)
+
+    assert screen.scores["Sum"] == "64"
+    assert screen.scores["Bonus"] == "50"
+    assert screen.scores["Total"] == "114"
+    
