@@ -61,34 +61,34 @@
 
 # 6. Lower section scoring
 # One pair
-# - [ ] Two identical dice give points for One pair (parameterize: 1–6).
+# - [X] Two identical dice give points for One pair (parameterize: 1–6).
 # - [ ] Three identical dice give points for One pair.
 # - [ ] Four identical dice give points for One pair.
-# - [ ] Two different pairs give points for One pair.
-# - [ ] Player receives the correct pair score when two different pairs are available.
+# - [X] Two different pairs give points for One pair.
+# - [X] Player receives the correct pair score when two different pairs are available.
 # Two pairs
-# - [ ] Two different pairs give points for Two pairs (parameterize).
+# - [X] Two different pairs give points for Two pairs (parameterize).
 # - [ ] Four identical dice are tested in Two pairs.
 # - [ ] Three pairs are tested in Two pairs (where applicable).
 # Three of a kind
-# - [ ] Three identical dice give points for Three of a kind (parameterize: 1–6).
+# - [X] Three identical dice give points for Three of a kind (parameterize: 1–6).
 # - [ ] Four identical dice give points for Three of a kind.
 # - [ ] Five identical dice give points for Three of a kind.
 # Four of a kind
-# - [ ] Four identical dice give points for Four of a kind (parameterize: 1–6).
+# - [X] Four identical dice give points for Four of a kind (parameterize: 1–6).
 # - [ ] Five identical dice give points for Four of a kind.
 # Straights
-# - [ ] Dice showing 1, 2, 3, 4, 5 give 15 points for Small straight.
-# - [ ] Dice showing 2, 3, 4, 5, 6 give 20 points for Large straight.
+# - [X] Dice showing 1, 2, 3, 4, 5 give 15 points for Small straight.
+# - [X] Dice showing 2, 3, 4, 5, 6 give 20 points for Large straight.
 # - [ ] Small straight with a duplicate value is tested.
 # - [ ] Large straight with a duplicate value is tested.
 # Full house
-# - [ ] Two dice of one value and three of another give points for Full house.
+# - [X] Two dice of one value and three of another give points for Full house.
 # - [ ] Five identical dice are tested in Full house.
 # Chance
-# - [ ] Chance adds up the values of all five dice.
+# - [X] Chance adds up the values of all five dice.
 # Yatzy
-# - [ ] Five identical dice give 50 points for Yatzy.
+# - [X] Five identical dice give 50 points for Yatzy.
 
 # 7. Scorecard and score validation
 # - [x] All category scores are added to the total score.
@@ -219,6 +219,66 @@ def test_upper_section_scoring(play, category, dice, expected):
 
     assert screen.scores[category] == str(expected)
 
+# 6. Lower section scoring
+categories = {
+    "One pair": lambda value: value * 2,
+    "Three of a kind": lambda value: value * 3,
+    "Four of a kind": lambda value: value * 4,
+    "Yatzy": lambda value: 50,
+}
+
+test_cases = [
+    (category, [value] * 5, calculate(value))
+    for value in range(1, 7)
+    for category, calculate in categories.items()
+]
+
+@pytest.mark.parametrize("category, dice, expected", test_cases)
+def test_identical_dice_give_correct_points(play, category, dice, expected):
+    screen = play(dice, roll() + choose(category))
+
+    assert screen.scores[category] == str(expected)
+
+def test_two_different_pairs_give_points_for_one_pair(play):
+    screen = play([6, 6, 2, 1, 1], roll() + choose("One pair"))
+
+    assert screen.scores["One pair"] == "2"
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([1, 1, 2, 2, 5], 6),
+        ([2, 2, 3, 3, 5], 10),
+        ([3, 3, 4, 4, 1], 14),
+        ([4, 4, 5, 5, 1], 18),
+        ([5, 5, 6, 6, 1], 22),
+        ([6, 6, 1, 1, 3], 14),
+    ],
+)
+def test_two_pairs_give_correct_points(play, dice, expected):
+    screen = play(dice, roll() + choose("Two pairs"))
+
+    assert screen.scores["Two pairs"] == str(expected)
+
+def test_dice_showing_1_to_5_give_15_points_for_small_straight(play):
+    screen = play([1, 2, 3, 4, 5], roll() + choose("Small straight"))
+
+    assert screen.scores["Small straight"] == "15"
+
+def test_dice_showing_2_to_6_give_20_points_for_large_straight(play):
+    screen = play([2, 3, 4, 5, 6], roll() + choose("Large straight"))
+
+    assert screen.scores["Large straight"] == "20"
+
+def test_two_dice_of_one_value_and_three_of_another_give_points_for_full_house(play):
+    screen = play([2, 2, 4, 4, 4], roll() + choose("Full house"))
+
+    assert screen.scores["Full house"] == "16"
+
+def test_chance_adds_up_the_values_of_all_five_dice(play):
+    screen = play([1, 4, 6, 4, 5], roll() + choose("Chance"))
+
+    assert screen.scores["Chance"] == "20"
 
 # 7. Scorecard and score validation
 def test_all_category_scores_added_to_total_score(play):
