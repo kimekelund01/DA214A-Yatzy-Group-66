@@ -94,9 +94,9 @@
 # - [x] All category scores are added to the total score.
 # - [ ] A category cannot be scored more than once.
 # - [x] Player can score zero points in a category.
-# - [ ] Player cannot select Sum as a scoring category.
-# - [ ] Player cannot select Bonus as a scoring category.
-# - [ ] Player cannot select Total as a scoring category.
+# - [x] Player cannot select Sum as a scoring category.
+# - [x] Player cannot select Bonus as a scoring category.
+# - [x] Player cannot select Total as a scoring category.
 # - [ ] Possible scores are displayed after rolling the dice.
 # - [ ] Possible scores are cleared after scoring a category.
 # - [ ] Scorecard updates correctly after scoring a category.
@@ -237,3 +237,17 @@ def test_player_can_score_zero_points_in_a_category(play):
 
     assert screen.scores["Ones"] == "0"
     assert screen.scores["Total"] == "0"
+
+
+@pytest.mark.parametrize(
+    "category, expected",
+    [
+        ("Sum", "0"),
+        ("Bonus", ""),
+        ("Total", "0"),
+    ],
+)
+def test_player_cannot_select_sum_bonus_or_total_as_a_scoring_category(play, category, expected):
+    screen = play([1, 2, 3, 4, 5], roll() + choose(category))
+
+    assert screen.scores[category] == expected
