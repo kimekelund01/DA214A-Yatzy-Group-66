@@ -219,6 +219,7 @@ def test_upper_section_scoring(play, category, dice, expected):
 
     assert screen.scores[category] == str(expected)
 
+
 # 6. Lower section scoring
 categories = {
     "One pair": lambda value: value * 2,
@@ -233,16 +234,19 @@ test_cases = [
     for category, calculate in categories.items()
 ]
 
+
 @pytest.mark.parametrize("category, dice, expected", test_cases)
 def test_identical_dice_give_correct_points(play, category, dice, expected):
     screen = play(dice, roll() + choose(category))
 
     assert screen.scores[category] == str(expected)
 
+
 def test_two_different_pairs_give_points_for_one_pair(play):
     screen = play([6, 6, 2, 1, 1], roll() + choose("One pair"))
 
     assert screen.scores["One pair"] == "2"
+
 
 @pytest.mark.parametrize(
     "dice, expected",
@@ -260,25 +264,30 @@ def test_two_pairs_give_correct_points(play, dice, expected):
 
     assert screen.scores["Two pairs"] == str(expected)
 
+
 def test_dice_showing_1_to_5_give_15_points_for_small_straight(play):
     screen = play([1, 2, 3, 4, 5], roll() + choose("Small straight"))
 
     assert screen.scores["Small straight"] == "15"
+
 
 def test_dice_showing_2_to_6_give_20_points_for_large_straight(play):
     screen = play([2, 3, 4, 5, 6], roll() + choose("Large straight"))
 
     assert screen.scores["Large straight"] == "20"
 
+
 def test_two_dice_of_one_value_and_three_of_another_give_points_for_full_house(play):
     screen = play([2, 2, 4, 4, 4], roll() + choose("Full house"))
 
     assert screen.scores["Full house"] == "16"
 
+
 def test_chance_adds_up_the_values_of_all_five_dice(play):
     screen = play([1, 4, 6, 4, 5], roll() + choose("Chance"))
 
     assert screen.scores["Chance"] == "20"
+
 
 # 7. Scorecard and score validation
 def test_all_category_scores_added_to_total_score(play):
