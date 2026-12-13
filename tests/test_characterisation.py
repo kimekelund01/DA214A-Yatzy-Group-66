@@ -8,9 +8,9 @@
 # - [ ] Player cannot score before rolling the dice.
 
 # 2. Rolling dice
-# - [ ] Player presses space to roll all five dice.
+# - [X] Player roll all five dice ones.
 # - [ ] Dice values are always between 1 and 6 (parameterize).
-# - [ ] Player rolls all five dice three times.
+# - [X] Player rolls all five dice three times.
 # - [ ] Player cannot roll a fourth time.
 # - [ ] Player receives a message when trying to roll with no rolls left.
 # - [ ] Held dice retain their values when rolling again.
@@ -150,9 +150,27 @@ def test_a_roll_scored_as_chance(play):
     assert screen.status == "Chance: 15 points."
     assert "Round 2 of 15" in screen.info
 
+# 1. Game initialization and state
 def test_game_starts_with_a_score_of_0(play):
     screen = play([], [])
 
     assert screen.scores["Total"] == "0"
     assert "Round 1 of 15" in screen.info
+
+
+# 2. Rolling dice
+def test_player_rolls_all_five_dice_ones(play):
+    screen = play([1, 2, 3, 4, 5], roll())
+
+    assert "Rolls ● ● ○" in screen.info
+    assert screen.status == "Hold dice with 1-5 and roll again, or score."
+    assert screen.dice == [1, 2, 3, 4, 5]
+
+def test_player_rolls_all_five_dice_three_times(play):
+    screen = play([1, 2, 3, 4, 5] * 3, roll() * 3)
+
+    assert "Round 1 of 15" in screen.info
+    assert "○ ○ ○" in screen.info
+    assert screen.status == "Choose a category and press enter."
+    assert screen.dice == [1, 2, 3, 4, 5]
 
