@@ -64,10 +64,10 @@
 # - [X] Two identical dice give points for One pair (parameterize: 1–6).
 # - [ ] Three identical dice give points for One pair.
 # - [ ] Four identical dice give points for One pair.
-# - [ ] Two different pairs give points for One pair.
+# - [X] Two different pairs give points for One pair.
 # - [ ] Player receives the correct pair score when two different pairs are available.
 # Two pairs
-# - [ ] Two different pairs give points for Two pairs (parameterize).
+# - [X] Two different pairs give points for Two pairs (parameterize).
 # - [ ] Four identical dice are tested in Two pairs.
 # - [ ] Three pairs are tested in Two pairs (where applicable).
 # Three of a kind
@@ -238,3 +238,19 @@ def test_two_different_pairs_give_points_for_one_pair(play):
     screen = play([6, 6, 2, 1, 1], roll() + choose("One pair"))
 
     assert screen.scores["One pair"] == "2"
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([1, 1, 2, 2, 5], 6),
+        ([2, 2, 3, 3, 5], 10),
+        ([3, 3, 4, 4, 1], 14),
+        ([4, 4, 5, 5, 1], 18),
+        ([5, 5, 6, 6, 1], 22),
+        ([6, 6, 1, 1, 3], 14),
+    ],
+)
+def test_two_pairs_give_correct_points(play, dice, expected):
+    screen = play(dice, roll() + choose("Two pairs"))
+
+    assert screen.scores["Two pairs"] == str(expected)
