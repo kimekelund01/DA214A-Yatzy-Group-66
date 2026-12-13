@@ -65,17 +65,17 @@
 # - [ ] Three identical dice give points for One pair.
 # - [ ] Four identical dice give points for One pair.
 # - [X] Two different pairs give points for One pair.
-# - [ ] Player receives the correct pair score when two different pairs are available.
+# - [X] Player receives the correct pair score when two different pairs are available.
 # Two pairs
 # - [X] Two different pairs give points for Two pairs (parameterize).
 # - [ ] Four identical dice are tested in Two pairs.
 # - [ ] Three pairs are tested in Two pairs (where applicable).
 # Three of a kind
-# - [ ] Three identical dice give points for Three of a kind (parameterize: 1–6).
+# - [X] Three identical dice give points for Three of a kind (parameterize: 1–6).
 # - [ ] Four identical dice give points for Three of a kind.
 # - [ ] Five identical dice give points for Three of a kind.
 # Four of a kind
-# - [ ] Four identical dice give points for Four of a kind (parameterize: 1–6).
+# - [X] Four identical dice give points for Four of a kind (parameterize: 1–6).
 # - [ ] Five identical dice give points for Four of a kind.
 # Straights
 # - [ ] Dice showing 1, 2, 3, 4, 5 give 15 points for Small straight.
@@ -88,7 +88,7 @@
 # Chance
 # - [ ] Chance adds up the values of all five dice.
 # Yatzy
-# - [ ] Five identical dice give 50 points for Yatzy.
+# - [X] Five identical dice give 50 points for Yatzy.
 
 # 7. Scorecard and score validation
 # - [ ] All category scores are added to the total score.
@@ -218,18 +218,21 @@ def test_upper_section_scoring(play, category, dice, expected):
 
 
 # 6. Lower section scoring
-@pytest.mark.parametrize(
-    "category, dice, expected",
-    [
-        ("One pair", [1, 1, 3, 4, 5], 2),
-        ("One pair", [2, 2, 3, 4, 5], 4),
-        ("One pair", [3, 3, 4, 5, 6], 6),
-        ("One pair", [4, 4, 5, 6, 1], 8),
-        ("One pair", [5, 5, 6, 1, 2], 10),
-        ("One pair", [6, 6, 1, 2, 3], 12),
-    ],
-)
-def test_two_identical_dice_give_points_for_one_pair(play, category, dice, expected):
+categories = {
+    "One pair": lambda value: value * 2,
+    "Three of a kind": lambda value: value * 3,
+    "Four of a kind": lambda value: value * 4,
+    "Yatzy": lambda value: 50,
+}
+
+test_cases = [
+    (category, [value] * 5, calculate(value))
+    for value in range(1, 7)
+    for category, calculate in categories.items()
+]
+
+@pytest.mark.parametrize("category, dice, expected", test_cases)
+def test_identical_dice_give_correct_points(play, category, dice, expected):
     screen = play(dice, roll() + choose(category))
 
     assert screen.scores[category] == str(expected)
