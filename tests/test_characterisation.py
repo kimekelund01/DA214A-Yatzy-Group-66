@@ -1,7 +1,7 @@
 """Characterisation tests: what the game does today, bugs and all, through its user interface."""
 # 1. Game initialization and state
 # - [ ] Game starts with all five dice showing 0.
-# - [ ] Game starts with a score of 0.
+# - [X] Game starts with a score of 0.
 # - [ ] Game starts at round 1 with three rolls available.
 # - [ ] No dice are held when starting a new game.
 # - [ ] All scorecard categories are initially empty.
@@ -149,3 +149,10 @@ def test_a_roll_scored_as_chance(play):
     assert screen.scores["Total"] == "15"
     assert screen.status == "Chance: 15 points."
     assert "Round 2 of 15" in screen.info
+
+def test_game_starts_with_a_score_of_0(play):
+    screen = play([], [])
+
+    assert screen.scores["Total"] == "0"
+    assert "Round 1 of 15" in screen.info
+
