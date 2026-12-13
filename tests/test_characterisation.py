@@ -130,13 +130,13 @@
 
 # 11. New game and reset
 # - [x] Player presses n on the end screen and starts a new game.
-# - [ ] New game resets all dice to 0.
-# - [ ] New game resets all held dice.
-# - [ ] New game resets all category scores.
-# - [ ] New game resets the total score.
-# - [ ] New game resets the round to 1.
-# - [ ] New game restores three available rolls.
-# - [ ] New game clears the previous game status message.
+# - [x] New game resets all dice to 0.
+# - [x] New game resets all held dice.
+# - [x] New game resets all category scores.
+# - [x] New game resets the total score.
+# - [x] New game resets the round to 1.
+# - [x] New game restores three available rolls.
+# - [x] New game clears the previous game status message.
 # - [ ] Player presses q on the end screen and quits instead of starting a new game.
 
 import pytest
@@ -533,3 +533,38 @@ def test_player_presses_n_on_endscreen_and_starts_new_game(play):
     screen = play(dice, actions)
 
     assert screen.final is None
+
+
+def test_new_game_resets_game_state(play):
+    categories = [
+        "Ones",
+        "Twos",
+        "Threes",
+        "Fours",
+        "Fives",
+        "Sixes",
+        "One pair",
+        "Two pairs",
+        "Three of a kind",
+        "Four of a kind",
+        "Small straight",
+        "Large straight",
+        "Full house",
+        "Chance",
+        "Yatzy",
+    ]
+
+    rounds = len(categories)
+    dice = [1, 2, 3, 4, 5] * rounds
+    actions = [action for category in categories for action in roll() + choose(category)]
+    actions.append("n")
+
+    screen = play(dice, actions)
+
+    assert screen.dice == [0, 0, 0, 0, 0]
+    assert screen.held == [False, False, False, False, False]
+    assert all(screen.scores[category] == "" for category in categories)
+    assert screen.scores["Total"] == "0"
+    assert screen.info.startswith("Round 1 of 15")
+    assert "Rolls ● ● ●" in screen.info
+    assert screen.status == "A new game. Press space to roll the dice."
