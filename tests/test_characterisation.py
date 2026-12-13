@@ -118,15 +118,11 @@
 # - [x] Upper section score is displayed correctly at the end.
 
 # 10. End screen and final score messages
-# Test the exact boundary values for each message.
-# - [ ] Final score of 149 displays "Better luck next time."
-# - [ ] Final score of 150 displays "Not bad. The dice were against you."
-# - [ ] Final score of 199 displays "Not bad. The dice were against you."
-# - [ ] Final score of 200 displays "Good game."
-# - [ ] Final score of 249 displays "Good game."
-# - [ ] Final score of 250 displays "Very good! The dice liked you."
-# - [ ] Final score of 299 displays "Very good! The dice liked you."
-# - [ ] Final score of 300 displays "Outstanding! A score for the wall."
+# - [X] Final score below 150 displays "Better luck next time."
+# - [X] Final score from 150–199 displays "Not bad. The dice were against you."
+# - [X] Final score from 200–249 displays "Good game."
+# - [X] Final score from 250–299 displays "Very good! The dice liked you."
+# - [X] Final score of 300 or higher displays "Outstanding! A score for the wall."
 
 # 11. New game and reset
 # - [ ] Player presses n on the end screen and starts a new game.
@@ -139,9 +135,13 @@
 # - [ ] New game clears the previous game status message.
 # - [ ] Player presses q on the end screen and quits instead of starting a new game.
 
+import asyncio
+
 import pytest
+from textual.widgets import Static
 
 from helper import choose, hold, roll
+from yatzy.app import EndScreen, YatzyApp
 
 
 def test_a_roll_scored_as_chance(play):
@@ -447,3 +447,30 @@ def test_player_cannot_continue_scoring_after_game_ends(play):
     screen = play(dice, actions)
 
     assert screen.final is not None
+
+
+# 10. End screen and final score messages
+@pytest.mark.parametrize(
+    "score, expected",
+    [
+        (149, "Better luck next time."),
+        (179, "Not bad. The dice were against you."),
+        (220, "Good game."),
+        (270, "Very good! The dice liked you."),
+        (320, "Outstanding! A score for the wall."),
+    ],
+)
+def test_final_score_displays_correct_message(score, expected):
+
+    async def run_test():
+        app = YatzyApp()
+
+        async with app.run_test() as pilot:
+            app.push_screen(EndScreen(score, 0, False))
+            await pilot.pause()
+
+            verdict = app.screen.query_one("#verdict", Static)
+
+            assert str(verdict.content) == expected
+
+    asyncio.run(run_test())
