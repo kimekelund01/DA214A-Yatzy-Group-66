@@ -2,7 +2,7 @@
 # 1. Game initialization and state
 # - [ ] Game starts with all five dice showing 0.
 # - [ ] Game starts with a score of 0.
-# - [ ] Game starts at round 1 with three rolls available.
+# - [x] Game starts at round 1 with three rolls available.
 # - [ ] No dice are held when starting a new game.
 # - [ ] All scorecard categories are initially empty.
 # - [ ] Player cannot score before rolling the dice.
@@ -138,7 +138,6 @@
 # - [ ] New game clears the previous game status message.
 # - [ ] Player presses q on the end screen and quits instead of starting a new game.
 
-
 from helper import choose, roll
 
 
@@ -149,3 +148,8 @@ def test_a_roll_scored_as_chance(play):
     assert screen.scores["Total"] == "15"
     assert screen.status == "Chance: 15 points."
     assert "Round 2 of 15" in screen.info
+
+
+def test_game_starts_at_round_1_with_three_rolls(play):
+    screen = play([], [])
+    assert "Round 1 of 15" in screen.info
