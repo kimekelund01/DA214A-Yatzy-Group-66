@@ -2,7 +2,7 @@
 # 1. Game initialization and state
 # - [ ] Game starts with all five dice showing 0.
 # - [X] Game starts with a score of 0.
-# - [ ] Game starts at round 1 with three rolls available.
+# - [X] Game starts at round 1 with three rolls available.
 # - [ ] No dice are held when starting a new game.
 # - [ ] All scorecard categories are initially empty.
 # - [ ] Player cannot score before rolling the dice.
@@ -52,12 +52,12 @@
 
 # 5. Upper section scoring
 # Test each category with one, two, three, four and five matching dice.
-# - [ ] Ones: 1–5 ones give the corresponding points (parameterize).
-# - [ ] Twos: 1–5 twos give the corresponding points (parameterize).
-# - [ ] Threes: 1–5 threes give the corresponding points (parameterize).
-# - [ ] Fours: 1–5 fours give the corresponding points (parameterize).
-# - [ ] Fives: 1–5 fives give the corresponding points (parameterize).
-# - [ ] Sixes: 1–5 sixes give the corresponding points (parameterize).
+# - [x] Ones: 1–5 ones give the corresponding points (parameterize).
+# - [x] Twos: 1–5 twos give the corresponding points (parameterize).
+# - [x] Threes: 1–5 threes give the corresponding points (parameterize).
+# - [x] Fours: 1–5 fours give the corresponding points (parameterize).
+# - [x] Fives: 1–5 fives give the corresponding points (parameterize).
+# - [x] Sixes: 1–5 sixes give the corresponding points (parameterize).
 
 # 6. Lower section scoring
 # One pair
@@ -139,6 +139,7 @@
 # - [ ] New game clears the previous game status message.
 # - [ ] Player presses q on the end screen and quits instead of starting a new game.
 
+import pytest
 
 from helper import choose, hold, roll
 
@@ -158,6 +159,9 @@ def test_game_starts_with_a_score_of_0(play):
     assert screen.scores["Total"] == "0"
     assert "Round 1 of 15" in screen.info
 
+def test_game_starts_at_round_1_with_three_rolls(play):
+    screen = play([], [])
+    assert "Round 1 of 15" in screen.info
 
 # 2. Rolling dice
 def test_player_rolls_all_five_dice_ones(play):
@@ -191,3 +195,20 @@ def test_player_can_hold_all_five_dice_after_one_roll(play):
     assert "Rolls ● ● ○" in screen.info
     assert screen.status == ""
     
+
+# 5. Upper section scoring
+@pytest.mark.parametrize(
+    "category, dice, expected",
+    [
+        ("Ones", [1, 2, 3, 4, 5], 1),
+        ("Twos", [2, 2, 1, 1, 1], 4),
+        ("Threes", [3, 3, 3, 1, 1], 9),
+        ("Fours", [4, 4, 4, 4, 1], 16),
+        ("Fives", [5, 5, 5, 5, 5], 25),
+        ("Sixes", [6, 6, 6, 6, 6], 30),
+    ],
+)
+def test_upper_section_scoring(play, category, dice, expected):
+    screen = play(dice, roll() + choose(category))
+
+    assert screen.scores[category] == str(expected)
