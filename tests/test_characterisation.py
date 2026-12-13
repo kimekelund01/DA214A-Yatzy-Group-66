@@ -129,7 +129,7 @@
 # - [ ] Final score of 300 displays "Outstanding! A score for the wall."
 
 # 11. New game and reset
-# - [ ] Player presses n on the end screen and starts a new game.
+# - [x] Player presses n on the end screen and starts a new game.
 # - [ ] New game resets all dice to 0.
 # - [ ] New game resets all held dice.
 # - [ ] New game resets all category scores.
@@ -334,18 +334,25 @@ def test_upper_section_score_of_62_does_not_give_a_bonus(play):
     )
 
     keys = (
-        roll() + choose("Ones")
-        + roll() + choose("Twos")
-        + roll() + choose("Threes")
-        + roll() + choose("Fours")
-        + roll() + choose("Fives")
-        + roll() + choose("Sixes")
+        roll()
+        + choose("Ones")
+        + roll()
+        + choose("Twos")
+        + roll()
+        + choose("Threes")
+        + roll()
+        + choose("Fours")
+        + roll()
+        + choose("Fives")
+        + roll()
+        + choose("Sixes")
     )
 
     screen = play(dice, keys)
 
     assert screen.scores["Sum"] == "62"
     assert screen.scores["Bonus"] == ""
+
 
 def test_upper_section_score_of_63_does_not_give_a_bonus(play):
     dice = (
@@ -356,20 +363,27 @@ def test_upper_section_score_of_63_does_not_give_a_bonus(play):
         + [5, 5, 5, 5, 1]
         + [6, 6, 6, 6, 6]
     )
-    
+
     keys = (
-        roll() + choose("Ones")
-        + roll() + choose("Twos")
-        + roll() + choose("Threes")
-        + roll() + choose("Fours")
-        + roll() + choose("Fives")
-        + roll() + choose("Sixes")
+        roll()
+        + choose("Ones")
+        + roll()
+        + choose("Twos")
+        + roll()
+        + choose("Threes")
+        + roll()
+        + choose("Fours")
+        + roll()
+        + choose("Fives")
+        + roll()
+        + choose("Sixes")
     )
 
     screen = play(dice, keys)
 
     assert screen.scores["Sum"] == "63"
     assert screen.scores["Bonus"] == ""
+
 
 def test_upper_section_score_of_64_do_give_a_50_point_bonus(play):
     dice = (
@@ -380,14 +394,20 @@ def test_upper_section_score_of_64_do_give_a_50_point_bonus(play):
         + [5, 5, 5, 5, 1]
         + [6, 6, 6, 6, 6]
     )
-    
+
     keys = (
-        roll() + choose("Ones")
-        + roll() + choose("Twos")
-        + roll() + choose("Threes")
-        + roll() + choose("Fours")
-        + roll() + choose("Fives")
-        + roll() + choose("Sixes")
+        roll()
+        + choose("Ones")
+        + roll()
+        + choose("Twos")
+        + roll()
+        + choose("Threes")
+        + roll()
+        + choose("Fours")
+        + roll()
+        + choose("Fives")
+        + roll()
+        + choose("Sixes")
     )
 
     screen = play(dice, keys)
@@ -396,13 +416,25 @@ def test_upper_section_score_of_64_do_give_a_50_point_bonus(play):
     assert screen.scores["Bonus"] == "50"
     assert screen.scores["Total"] == "114"
 
-    
+
 # 9. Game progression and completion
 def test_player_completes_all_15_categories(play):
     categories = [
-        "Ones", "Twos", "Threes", "Fours", "Fives", "Sixes",
-        "One pair", "Two pairs", "Three of a kind", "Four of a kind",
-        "Small straight", "Large straight", "Full house", "Chance", "Yatzy",
+        "Ones",
+        "Twos",
+        "Threes",
+        "Fours",
+        "Fives",
+        "Sixes",
+        "One pair",
+        "Two pairs",
+        "Three of a kind",
+        "Four of a kind",
+        "Small straight",
+        "Large straight",
+        "Full house",
+        "Chance",
+        "Yatzy",
     ]
 
     rounds = len(categories)
@@ -416,9 +448,21 @@ def test_player_completes_all_15_categories(play):
 
 def test_final_score_and_upper_section_score_are_displayed_correctly(play):
     categories = [
-        "Ones", "Twos", "Threes", "Fours", "Fives", "Sixes",
-        "One pair", "Two pairs", "Three of a kind", "Four of a kind",
-        "Small straight", "Large straight", "Full house", "Chance", "Yatzy",
+        "Ones",
+        "Twos",
+        "Threes",
+        "Fours",
+        "Fives",
+        "Sixes",
+        "One pair",
+        "Two pairs",
+        "Three of a kind",
+        "Four of a kind",
+        "Small straight",
+        "Large straight",
+        "Full house",
+        "Chance",
+        "Yatzy",
     ]
 
     rounds = len(categories)
@@ -434,16 +478,58 @@ def test_final_score_and_upper_section_score_are_displayed_correctly(play):
 
 def test_player_cannot_continue_scoring_after_game_ends(play):
     categories = [
-        "Ones", "Twos", "Threes", "Fours", "Fives", "Sixes",
-        "One pair", "Two pairs", "Three of a kind", "Four of a kind",
-        "Small straight", "Large straight", "Full house", "Chance", "Yatzy",
+        "Ones",
+        "Twos",
+        "Threes",
+        "Fours",
+        "Fives",
+        "Sixes",
+        "One pair",
+        "Two pairs",
+        "Three of a kind",
+        "Four of a kind",
+        "Small straight",
+        "Large straight",
+        "Full house",
+        "Chance",
+        "Yatzy",
     ]
 
     rounds = len(categories)
     dice = [1, 2, 3, 4, 5] * rounds
     actions = [action for category in categories for action in roll() + choose(category)]
     actions.append("enter")
-    
+
     screen = play(dice, actions)
 
     assert screen.final is not None
+
+
+# 11. New game and reset
+def test_player_presses_n_on_endscreen_and_starts_new_game(play):
+    categories = [
+        "Ones",
+        "Twos",
+        "Threes",
+        "Fours",
+        "Fives",
+        "Sixes",
+        "One pair",
+        "Two pairs",
+        "Three of a kind",
+        "Four of a kind",
+        "Small straight",
+        "Large straight",
+        "Full house",
+        "Chance",
+        "Yatzy",
+    ]
+
+    rounds = len(categories)
+    dice = [1, 2, 3, 4, 5] * rounds
+    actions = [action for category in categories for action in roll() + choose(category)]
+    actions.append("n")
+
+    screen = play(dice, actions)
+
+    assert screen.final is None
