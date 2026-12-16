@@ -184,6 +184,15 @@ def test_player_rolls_all_five_dice_three_times(play):
     assert screen.dice == [1, 2, 3, 4, 5]
 
 
+def test_player_cannot_roll_a_fourth_time(play):
+    screen = play([1, 2, 3, 4, 5] * 3, roll() * 4)
+
+    assert "Round 1 of 15" in screen.info
+    assert "○ ○ ○" in screen.info
+    assert screen.status == "No rolls left: choose a category and press enter."
+    assert screen.dice == [1, 2, 3, 4, 5]
+
+
 # 3. Holding dice
 def test_player_cannot_hold_dice_before_first_roll(play):
     screen = play([1, 2, 3, 4, 5], hold(1, 2, 3, 4, 5))
@@ -200,6 +209,16 @@ def test_player_can_hold_all_five_dice_after_one_roll(play):
     assert screen.held == [True, True, True, True, True]
     assert "Rolls ● ● ○" in screen.info
     assert screen.status == ""
+
+
+def test_player_cannot_hold_dice_after_three_rolls(play):
+    screen = play([1, 2, 3, 4, 5] * 3, roll() * 3 + hold(1))
+
+    assert "Round 1 of 15" in screen.info
+    assert "○ ○ ○" in screen.info
+    assert screen.status == "No rolls left: choose a category."
+    assert screen.dice == [1, 2, 3, 4, 5]
+    assert screen.held == [False] * 5
 
 
 # 5. Upper section scoring
@@ -290,6 +309,17 @@ def test_chance_adds_up_the_values_of_all_five_dice(play):
 
 
 # 7. Scorecard and score validation
+
+
+def test_player_cannot_score_before_rolling(play):
+    screen = play([], choose("Chance"))
+
+    assert screen.status == "Roll the dice first."
+    assert screen.scores["Chance"] == ""
+    assert screen.scores["Total"] == "0"
+    assert "Round 1 of 15" in screen.info
+
+
 def test_all_category_scores_added_to_total_score(play):
     screen = play(
         [1, 1, 2, 3, 4] + [2, 2, 3, 4, 5],
@@ -299,6 +329,18 @@ def test_all_category_scores_added_to_total_score(play):
     assert screen.scores["Ones"] == "2"
     assert screen.scores["Twos"] == "4"
     assert screen.scores["Total"] == "6"
+
+
+def test_player_cannot_score_in_an_already_used_category(play):
+    screen = play(
+        [1, 2, 3, 4, 5] + [6, 6, 6, 6, 6],
+        roll() + choose("Chance") + roll() + choose("Chance"),
+    )
+
+    assert screen.status == "Chance is already used. Choose another category."
+    assert screen.scores["Chance"] == "15"
+    assert screen.scores["Total"] == "15"
+    assert "Round 2 of 15" in screen.info
 
 
 def test_player_can_score_zero_points_in_a_category(play):
@@ -505,6 +547,35 @@ def test_player_cannot_continue_scoring_after_game_ends(play):
     assert screen.final is not None
 
 
+def test_player_cannot_roll_after_game_ends(play):
+    categories = [
+        "Ones",
+        "Twos",
+        "Threes",
+        "Fours",
+        "Fives",
+        "Sixes",
+        "One pair",
+        "Two pairs",
+        "Three of a kind",
+        "Four of a kind",
+        "Small straight",
+        "Large straight",
+        "Full house",
+        "Chance",
+        "Yatzy",
+    ]
+
+    rounds = len(categories)
+    dice = [1, 2, 3, 4, 5] * rounds
+    actions = [action for category in categories for action in roll() + choose(category)]
+    actions.append("space")
+
+    screen = play(dice, actions)
+
+    assert screen.final is not None
+
+
 # 10. End screen and final score messages
 @pytest.mark.parametrize(
     "score, expected",
@@ -530,6 +601,8 @@ def test_final_score_displays_correct_message(score, expected):
             assert str(verdict.content) == expected
 
     asyncio.run(run_test())
+
+
 # 11. New game and reset
 def test_player_presses_n_on_endscreen_and_starts_new_game(play):
     categories = [
