@@ -91,3 +91,8 @@ class Game:
         b = bonus(u)
         tot = tot + b
         return u, tot, b
+
+    def possible_score(self, c):
+        if self.r < 3:
+            return score(c, self.d)
+        return None

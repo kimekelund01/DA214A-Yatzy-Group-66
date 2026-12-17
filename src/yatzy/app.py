@@ -9,7 +9,7 @@ from textual.screen import ModalScreen
 from textual.widgets import DataTable, Footer, Header, Static
 
 from yatzy.game import Game
-from yatzy.scoring import cats, score
+from yatzy.scoring import cats
 
 # the categories
 # cats = [
@@ -357,13 +357,23 @@ class YatzyApp(App):
             if c in self.game.sc:
                 t.update_cell(c, "score", Text(str(self.game.sc[c]), style="bold"))
                 t.update_cell(c, "possible", "")
+            # else:
+            #     t.update_cell(c, "score", "")
+            #     if self.game.r < 3:
+            #         p = score(c, self.game.d)
+            #         t.update_cell(
+            # c, "possible", Text(str(p), style="green" if p > 0 else "grey50")
+            # )
+            #     else:
+            #         t.update_cell(c, "possible", "")
             else:
                 t.update_cell(c, "score", "")
-                if self.game.r < 3:
-                    p = score(c, self.game.d)
+                p = self.game.possible_score(c)
+                if p is not None:
                     t.update_cell(c, "possible", Text(str(p), style="green" if p > 0 else "grey50"))
                 else:
                     t.update_cell(c, "possible", "")
+
         t.update_cell("Sum", "score", Text(str(u), style="bold"))
         t.update_cell("Sum", "possible", Text(str(u) + "/63", style="grey50"))
         if b > 0:
