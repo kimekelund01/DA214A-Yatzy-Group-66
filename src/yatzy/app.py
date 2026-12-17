@@ -352,7 +352,7 @@ class YatzyApp(App):
         #     t.update_cell("Bonus", "score", "")
         # t.update_cell("Total", "score", Text(str(tot), style="bold yellow"))
         t = self.query_one(DataTable)
-        u, tot = self.game.sums()
+        u, tot, b = self.game.sums()
         for c in cats:
             if c in self.game.sc:
                 t.update_cell(c, "score", Text(str(self.game.sc[c]), style="bold"))
@@ -366,7 +366,7 @@ class YatzyApp(App):
                     t.update_cell(c, "possible", "")
         t.update_cell("Sum", "score", Text(str(u), style="bold"))
         t.update_cell("Sum", "possible", Text(str(u) + "/63", style="grey50"))
-        if u > 63:
+        if b > 0:
             t.update_cell("Bonus", "score", Text("50", style="bold green"))
         else:
             t.update_cell("Bonus", "score", "")

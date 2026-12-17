@@ -78,3 +78,9 @@ def score(c, d):  # noqa: C901
         if 5 in n:
             return 50
         return 0
+
+
+def bonus(u):
+    if u > 63:
+        return 50
+    return 0

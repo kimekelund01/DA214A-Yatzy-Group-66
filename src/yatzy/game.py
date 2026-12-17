@@ -2,7 +2,7 @@
 
 import random
 
-from yatzy.scoring import cats, score
+from yatzy.scoring import bonus, cats, score
 
 
 class Game:
@@ -76,10 +76,9 @@ class Game:
         tot = 0
         for x in self.sc:
             tot = tot + self.sc[x]
-        # bonus if 63 or more
-        if u > 63:
-            tot = tot + 50
-        return tot, u, u > 63
+        b = bonus(u)
+        tot = tot + b
+        return tot, u, b > 0
 
     def sums(self):
         u = 0
@@ -89,6 +88,6 @@ class Game:
                 tot = tot + self.sc[c]
                 if c in cats[:6]:
                     u = u + self.sc[c]
-        if u > 63:
-            tot = tot + 50
-        return u, tot
+        b = bonus(u)
+        tot = tot + b
+        return u, tot, b
