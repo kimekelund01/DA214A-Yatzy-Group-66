@@ -2,6 +2,8 @@
 
 import random
 
+from yatzy.scoring import cats, score
+
 
 class Game:
     """Manages the state and logic of a Yatzy game."""
@@ -46,3 +48,35 @@ class Game:
         else:
             self.h[i] = not self.h[i]
             self.msg = ""
+
+    def score(self, c):
+        if self.r == 3:
+            self.msg = "Roll the dice first."
+            return False
+        if c in self.sc:
+            self.msg = c + " is already used. Choose another category."
+            return False
+        p = score(c, self.d)
+        self.sc[c] = p
+        if p == 0:
+            self.msg = c + ": 0 points. A sacrifice."
+        else:
+            self.msg = c + ": " + str(p) + " points."
+        # new turn
+        self.turn = self.turn + 1
+        self.r = 3
+        self.h = [False, False, False, False, False]
+        self.d = [0, 0, 0, 0, 0]
+        return True
+
+    def final_score(self):
+        u = 0
+        for x in cats[:6]:
+            u = u + self.sc[x]
+        tot = 0
+        for x in self.sc:
+            tot = tot + self.sc[x]
+        # bonus if 63 or more
+        if u > 63:
+            tot = tot + 50
+        return tot, u, u > 63

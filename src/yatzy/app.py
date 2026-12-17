@@ -235,7 +235,52 @@ class YatzyApp(App):
     #             return 50
     #         return 0
 
-    def action_score(self):  # noqa: C901
+    # def action_score(self):  # noqa: C901
+    #     t = self.query_one(DataTable)
+    #     c = cats[0]
+    #     row = t.cursor_row
+    #     # the rows Sum and Bonus are between the sections
+    #     if row < 6:
+    #         c = cats[row]
+    #     elif row == 6 or row == 7 or row == 17:
+    #         self.game.msg = "Choose a category, not a sum."
+    #         self.show()
+    #         return
+    #     else:
+    #         c = cats[row - 2]
+    #     if self.game.r == 3:
+    #         self.game.msg = "Roll the dice first."
+    #         self.show()
+    #         return
+    #     if c in self.game.sc:
+    #         self.game.msg = c + " is already used. Choose another category."
+    #         self.show()
+    #         return
+    #     p = score(c, self.game.d)
+    #     self.game.sc[c] = p
+    #     if p == 0:
+    #         self.game.msg = c + ": 0 points. A sacrifice."
+    #     else:
+    #         self.game.msg = c + ": " + str(p) + " points."
+    #     # new turn
+    #     self.game.turn = self.game.turn + 1
+    #     self.game.r = 3
+    #     self.game.h = [False, False, False, False, False]
+    #     self.game.d = [0, 0, 0, 0, 0]
+    #     self.show()
+    #     if self.game.turn > 15:
+    #         u = 0
+    #         for x in cats[:6]:
+    #             u = u + self.game.sc[x]
+    #         tot = 0
+    #         for x in self.game.sc:
+    #             tot = tot + self.game.sc[x]
+    #         # bonus if 63 or more
+    #         if u > 63:
+    #             tot = tot + 50
+    #         self.push_screen(EndScreen(tot, u, u > 63))
+
+    def action_score(self):
         t = self.query_one(DataTable)
         c = cats[0]
         row = t.cursor_row
@@ -248,37 +293,13 @@ class YatzyApp(App):
             return
         else:
             c = cats[row - 2]
-        if self.game.r == 3:
-            self.game.msg = "Roll the dice first."
-            self.show()
-            return
-        if c in self.game.sc:
-            self.game.msg = c + " is already used. Choose another category."
-            self.show()
-            return
-        p = score(c, self.game.d)
-        self.game.sc[c] = p
-        if p == 0:
-            self.game.msg = c + ": 0 points. A sacrifice."
-        else:
-            self.game.msg = c + ": " + str(p) + " points."
-        # new turn
-        self.game.turn = self.game.turn + 1
-        self.game.r = 3
-        self.game.h = [False, False, False, False, False]
-        self.game.d = [0, 0, 0, 0, 0]
+
+        scored = self.game.score(c)
         self.show()
-        if self.game.turn > 15:
-            u = 0
-            for x in cats[:6]:
-                u = u + self.game.sc[x]
-            tot = 0
-            for x in self.game.sc:
-                tot = tot + self.game.sc[x]
-            # bonus if 63 or more
-            if u > 63:
-                tot = tot + 50
-            self.push_screen(EndScreen(tot, u, u > 63))
+
+        if scored and self.game.turn > 15:
+            tot, u, bonus = self.game.final_score()
+            self.push_screen(EndScreen(tot, u, bonus))
 
     def on_data_table_row_selected(self, event):
         self.action_score()
