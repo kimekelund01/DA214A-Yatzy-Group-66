@@ -383,7 +383,7 @@ class YatzyApp(App):
         t.update_cell("Sum", "score", Text(str(u), style="bold"))
         t.update_cell("Sum", "possible", Text(str(u) + "/63", style="grey50"))
         if b > 0:
-            t.update_cell("Bonus", "score", Text("50", style="bold green"))
+            t.update_cell("Bonus", "score", Text(str(b), style="bold green"))
         else:
             t.update_cell("Bonus", "score", "")
         t.update_cell("Total", "score", Text(str(tot), style="bold yellow"))

@@ -28,7 +28,7 @@ class Game:
         if self.r == 0:
             self.msg = "No rolls left: choose a category and press enter."
             return
-        if self.is_finished() > 15:
+        if self.is_finished():
             return
         for i in range(5):
             if not self.h[i]:
