@@ -28,7 +28,7 @@ class Game:
         if self.r == 0:
             self.msg = "No rolls left: choose a category and press enter."
             return
-        if self.turn > 15:
+        if self.is_finished() > 15:
             return
         for i in range(5):
             if not self.h[i]:
@@ -96,3 +96,6 @@ class Game:
         if self.r < 3:
             return score(c, self.d)
         return None
+
+    def is_finished(self):
+        return self.turn > 15

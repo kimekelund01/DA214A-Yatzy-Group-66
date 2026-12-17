@@ -294,10 +294,16 @@ class YatzyApp(App):
         else:
             c = cats[row - 2]
 
+        # scored = self.game.score(c)
+        # self.show()
+
+        # if scored and self.game.turn > 15:
+        #     tot, u, bonus = self.game.final_score()
+        #     self.push_screen(EndScreen(tot, u, bonus))
         scored = self.game.score(c)
         self.show()
 
-        if scored and self.game.turn > 15:
+        if scored and self.game.is_finished():
             tot, u, bonus = self.game.final_score()
             self.push_screen(EndScreen(tot, u, bonus))
 
@@ -381,7 +387,7 @@ class YatzyApp(App):
         else:
             t.update_cell("Bonus", "score", "")
         t.update_cell("Total", "score", Text(str(tot), style="bold yellow"))
-        if self.game.turn > 15:
+        if self.game.is_finished():
             info = "Game over"
         else:
             info = (
