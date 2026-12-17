@@ -80,3 +80,15 @@ class Game:
         if u > 63:
             tot = tot + 50
         return tot, u, u > 63
+
+    def sums(self):
+        u = 0
+        tot = 0
+        for c in cats:
+            if c in self.sc:
+                tot = tot + self.sc[c]
+                if c in cats[:6]:
+                    u = u + self.sc[c]
+        if u > 63:
+            tot = tot + 50
+        return u, tot
