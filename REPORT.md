@@ -8,9 +8,9 @@ each phase asks you to note down.
 
 | Member | Part |
 |---|---|
-| *Kim* | *scoring, game or app* |
-| *Keylie* | |
-| *Albin* | |
+| *Kim* | *game* |
+| *Keylie* | *scoring* |
+| *Albin* | *app* |
 
 ## What we found
 <!--
@@ -41,6 +41,27 @@ Once finishing a game, we can press "n" for a new game, but "q" for quit doesnt 
 
 ## How we worked
 
+### Phase 2 - Characterisation tests
+Before splitting the code we wrote characterisation tests through the user interface to capture the existing behavior of the game, including known bugs. We ended with 71 passing tests and 96% overall coverage before the split. 
+
+### Phase 3 - Splitting the code
+We sat together and worked to split the original app.py into three seperate modules with clear responsibilities. 
+- scoring.py: Contains the categories, score(c, d) for calculating category points and bonus(u) for calculating bonus points. 
+- game.py: Contains the Game class, which manages game state, rolling, holding dice, score registration, round progression, scorecard calculations and game completion. 
+- app.py: Handles the user interface, keyboard inputs, player messages, scorecard display and end screen. 
+
+App creates a Game object and calls its methods to perform player actions. Game uses the functions in scoring.py to calculate points and bonuses. Game provides the resulting state and scores to App which displays them. 
+
+We split the code step by step and ran uv run poe check after each completed extraction. We deliberately kept the existing game behavior and the scoring rules unchanged, leaving bug fixes and further improvements until phase 4. 
+
+After completing the split, all 71 characterisation tests passed, including linting and formatting checks.
+
+Related commits:
+- a06591f - Extract game state, reset and rolling logic.
+- cc2fad8 - Move scoring rules and categories.
+- ffac8c8 - Extract score registration and final score calculations.
+- a94bfca - Complete separation of game, scoring and app.
+- 7760fe1 - Remove old commented code.
 <!--
 Phases 2–4, in short: the characterisation tests, how you split the code into three parts and what the boundaries
 between them are (the names of the functions and the data they pass), and what each of you did with your part.
