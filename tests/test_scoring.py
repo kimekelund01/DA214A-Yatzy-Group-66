@@ -178,3 +178,61 @@ def test_score_for_one_pair(dice, expected):
 )
 def test_score_for_two_pairs(dice, expected):
     assert score("Two pairs", dice) == expected
+
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([1, 2, 3, 4, 5], 0),
+        ([2, 2, 2, 4, 5], 6),
+        ([4, 4, 4, 1, 2], 12),
+        ([6, 6, 6, 2, 3], 18),
+        ([5, 5, 5, 5, 2], 15),
+        ([3, 3, 3, 3, 3], 9),
+        ([2, 2, 2, 5, 5], 6),
+    ],
+)
+def test_score_for_three_of_a_kind(dice, expected):
+    assert score("Three of a kind", dice) == expected
+
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([1, 2, 3, 4, 5], 0),
+        ([2, 2, 2, 2, 5], 8),
+        ([4, 4, 4, 4, 2], 16),
+        ([6, 6, 6, 6, 3], 24),
+        ([5, 5, 5, 5, 2], 20),
+        ([3, 3, 3, 3, 3], 12),
+    ],
+)
+def test_score_for_four_of_a_kind(dice, expected):
+    assert score("Four of a kind", dice) == expected
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([1, 2, 3, 4, 4], 0),
+        ([1, 2, 3, 4, 5], 15),
+        ([2, 3, 4, 5, 6], 0),
+        ([1, 2, 3, 4, 6], 0),
+        ([1, 2, 2, 4, 5], 0),
+    ],
+)
+def test_score_for_small_straight(dice, expected):
+    assert score("Small straight", dice) == expected
+
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([1, 2, 3, 4, 5], 0),
+        ([2, 3, 4, 5, 6], 20),
+        ([2, 2, 4, 5, 6], 0),
+        ([2, 3, 4, 1, 6], 0),
+        ([2, 3, 3, 4, 5], 0),
+    ],
+)
+def test_score_for_large_straight(dice, expected):
+    assert score("Large straight", dice) == expected
