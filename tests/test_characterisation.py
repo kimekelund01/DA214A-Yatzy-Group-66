@@ -396,7 +396,7 @@ def test_upper_section_score_of_62_does_not_give_a_bonus(play):
     assert screen.scores["Bonus"] == ""
 
 
-def test_upper_section_score_of_63_does_not_give_a_bonus(play):
+def test_upper_section_score_of_63_do_give_a_bonus(play):
     dice = (
         [1, 6, 6, 6, 6]
         + [6, 6, 6, 6, 6]
@@ -424,7 +424,7 @@ def test_upper_section_score_of_63_does_not_give_a_bonus(play):
     screen = play(dice, keys)
 
     assert screen.scores["Sum"] == "63"
-    assert screen.scores["Bonus"] == ""
+    assert screen.scores["Bonus"] == "50"
 
 
 def test_upper_section_score_of_64_do_give_a_50_point_bonus(play):

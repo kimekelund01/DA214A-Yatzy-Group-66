@@ -91,11 +91,7 @@ def test_upper_score_of_sixes(dice, expected):
     "upper_score, expected",
     [
         (62, 0),
-        pytest.param(
-            63,
-            50,
-            marks=pytest.mark.xfail(strict=True, reason="bug: 63 points should give bonus"),
-        ),
+        (63, 50),
         (64, 50),
         (65, 50),
     ],

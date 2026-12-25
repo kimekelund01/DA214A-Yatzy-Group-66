@@ -83,8 +83,7 @@ def score(c, d):  # noqa: C901
 
 
 def bonus(u):
-    # Potential bug: a score of 63 OR more should give bonus, edge case.
-    if u > 63:
+    if u >= 63:
         return 50
     return 0
 
