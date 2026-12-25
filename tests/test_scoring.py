@@ -127,20 +127,8 @@ def test_score_for_one_pair(dice, expected):
         ([2, 2, 3, 3, 5], 10),
         ([5, 5, 6, 6, 1], 22),
         ([1, 1, 1, 2, 2], 6),
-        pytest.param(
-            [3, 3, 3, 3, 5],
-            0,
-            marks=pytest.mark.xfail(
-                strict=True, reason="bug: four identical dice are incorrectly counted as two pairs"
-            ),
-        ),
-        pytest.param(
-            [4, 4, 4, 4, 4],
-            0,
-            marks=pytest.mark.xfail(
-                strict=True, reason="bug: five identical dice are incorrectly counted as two pairs"
-            ),
-        ),
+        ([3, 3, 3, 3, 5], 0),
+        ([4, 4, 4, 4, 4], 0),
         ([6, 6, 1, 1, 3], 14),
         ([1, 1, 6, 6, 3], 14),
         ([3, 6, 3, 6, 1], 18),
