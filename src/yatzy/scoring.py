@@ -67,8 +67,7 @@ def score(c, d):  # noqa: C901
             return 20
         return 0
     elif c == "Full house":
-        # Potential bug: 5 identical dice not allowed as full house in yatzy, edge case.
-        if 3 in n and 2 in n or 5 in n:
+        if 3 in n and 2 in n:
             return sum(d)
         return 0
     elif c == "Chance":
