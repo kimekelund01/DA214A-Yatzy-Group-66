@@ -264,7 +264,7 @@ def test_identical_dice_give_correct_points(play, category, dice, expected):
 def test_two_different_pairs_give_points_for_one_pair(play):
     screen = play([6, 6, 2, 1, 1], roll() + choose("One pair"))
 
-    assert screen.scores["One pair"] == "2"
+    assert screen.scores["One pair"] == "12"
 
 
 @pytest.mark.parametrize(

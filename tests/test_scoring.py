@@ -109,26 +109,10 @@ def test_upper_score_bonus(upper_score, expected):
         ([3, 3, 3, 4, 5], 6),
         ([5, 5, 5, 5, 2], 10),
         ([6, 1, 2, 6, 5], 12),
-        pytest.param(
-            [6, 6, 1, 1, 3],
-            12,
-            marks=pytest.mark.xfail(strict=True, reason="bug: should return the highest pair"),
-        ),
-        pytest.param(
-            [1, 1, 6, 6, 3],
-            12,
-            marks=pytest.mark.xfail(strict=True, reason="bug: should return the highest pair"),
-        ),
-        pytest.param(
-            [2, 2, 5, 5, 1],
-            10,
-            marks=pytest.mark.xfail(strict=True, reason="bug: should return the highest pair"),
-        ),
-        pytest.param(
-            [3, 3, 4, 4, 6],
-            8,
-            marks=pytest.mark.xfail(strict=True, reason="bug: should return the highest pair"),
-        ),
+        ([6, 6, 1, 1, 3], 12),
+        ([1, 1, 6, 6, 3], 12),
+        ([2, 2, 5, 5, 1], 10),
+        ([3, 3, 4, 4, 6], 8),
     ],
 )
 def test_score_for_one_pair(dice, expected):
