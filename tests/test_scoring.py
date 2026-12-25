@@ -1,0 +1,87 @@
+import pytest
+
+from yatzy.scoring import score
+
+
+@pytest.mark.parametrize(
+        "dice, expected",
+        [
+            ([1, 2, 3, 4, 5], 1),
+            ([1, 1, 3, 4, 5], 2),
+            ([1, 1, 1, 4, 5], 3),
+            ([1, 1, 1, 1, 5], 4),
+            ([1, 1, 1, 1, 1], 5),
+        ],
+)
+def test_upper_score_of_ones(dice, expected):
+    assert score("Ones", dice) == expected
+
+
+@pytest.mark.parametrize(
+        "dice, expected",
+        [
+            ([2, 3, 4, 5, 6], 2),
+            ([2, 2, 4, 5, 6], 4),
+            ([2, 2, 2, 5, 6], 6),
+            ([2, 2, 2, 2, 6], 8),
+            ([2, 2, 2, 2, 2], 10),
+        ],
+)
+def test_upper_score_of_twos(dice, expected):
+    assert score("Twos", dice) == expected
+
+
+@pytest.mark.parametrize(
+        "dice, expected",
+        [
+            ([3, 4, 5, 6, 1], 3),
+            ([3, 3, 5, 6, 1], 6),
+            ([3, 3, 3, 6, 1], 9),
+            ([3, 3, 3, 3, 1], 12),
+            ([3, 3, 3, 3, 3], 15),
+        ],
+)
+def test_upper_score_of_threes(dice, expected):
+    assert score("Threes", dice) == expected
+
+
+@pytest.mark.parametrize(
+        "dice, expected",
+        [
+            ([4, 5, 6, 1, 2], 4),
+            ([4, 4, 6, 1, 2], 8),
+            ([4, 4, 4, 1, 2], 12),
+            ([4, 4, 4, 4, 2], 16),
+            ([4, 4, 4, 4, 4], 20),
+        ],
+)
+def test_upper_score_of_fours(dice, expected):
+    assert score("Fours", dice) == expected
+
+
+@pytest.mark.parametrize(
+        "dice, expected",
+        [
+            ([5, 6, 1, 2, 3], 5),
+            ([5, 5, 1, 2, 3], 10),
+            ([5, 5, 5, 2, 3], 15),
+            ([5, 5, 5, 5, 3], 20),
+            ([5, 5, 5, 5, 5], 25),
+        ],
+)
+def test_upper_score_of_fives(dice, expected):
+    assert score("Fives", dice) == expected
+
+
+@pytest.mark.parametrize(
+        "dice, expected",
+        [
+            ([6, 1, 2, 3, 4], 6),
+            ([6, 6, 2, 3, 4], 12),
+            ([6, 6, 6, 3, 4], 18),
+            ([6, 6, 6, 6, 4], 24),
+            ([6, 6, 6, 6, 6], 30),
+        ],
+)
+def test_upper_score_of_sixes(dice, expected):
+    assert score("Sixes", dice) == expected
