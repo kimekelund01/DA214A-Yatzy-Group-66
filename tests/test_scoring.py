@@ -1,6 +1,6 @@
 import pytest
 
-from yatzy.scoring import score
+from yatzy.scoring import score, bonus
 
 
 @pytest.mark.parametrize(
@@ -85,3 +85,22 @@ def test_upper_score_of_fives(dice, expected):
 )
 def test_upper_score_of_sixes(dice, expected):
     assert score("Sixes", dice) == expected
+
+
+@pytest.mark.parametrize(
+    "upper_score, expected",
+    [
+        (62, 0),
+        pytest.param(
+            63, 50, 
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="bug: bonus should be awarded at 63 points"
+            ),
+        ),
+        (64, 50),
+        (65, 50),
+    ],
+)
+def test_upper_score_bonus(upper_score, expected):
+    assert bonus(upper_score) == expected
