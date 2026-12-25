@@ -104,3 +104,46 @@ def test_upper_score_of_sixes(dice, expected):
 )
 def test_upper_score_bonus(upper_score, expected):
     assert bonus(upper_score) == expected
+
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([1, 2, 3, 4, 5], 0),
+        ([2, 2, 3, 4, 5], 4),
+        ([6, 6, 2, 3, 4], 12),
+        ([3, 3, 3, 4, 5], 6),
+        ([5, 5, 5, 5, 2], 10),
+        ([6, 1, 2, 6, 5], 12),
+        pytest.param(
+            [6, 6, 1, 1, 3], 12,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="bug: should return the highest pair"
+            ),
+        ),
+        pytest.param(
+            [1, 1, 6, 6, 3], 12,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="bug: should return the highest pair"
+            ),
+        ),
+        pytest.param(
+            [2, 2, 5, 5, 1], 10,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="bug: should return the highest pair"
+            ),
+        ),
+        pytest.param(
+            [3, 3, 4, 4, 6], 8,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="bug: should return the highest pair"
+            ),
+        ),
+    ],
+)
+def test_score_for_one_pair(dice, expected):
+    assert score("One pair", dice) == expected
