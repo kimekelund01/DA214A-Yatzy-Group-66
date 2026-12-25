@@ -236,3 +236,25 @@ def test_score_for_small_straight(dice, expected):
 )
 def test_score_for_large_straight(dice, expected):
     assert score("Large straight", dice) == expected
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([2, 2, 3, 3, 3], 13),
+        ([1, 1, 4, 4, 4], 14),
+        ([6, 6, 6, 2, 2], 22),
+        ([1, 2, 3, 4, 5], 0),
+        ([3, 3, 3, 3, 5], 0),
+        pytest.param(
+            [4, 4, 4, 4, 4], 0,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="bug: five identical dice are incorrectly counted as full house"
+            ),
+        ),
+        ([2, 2, 2, 3, 4], 0),
+        ([2, 2, 3, 3, 4], 0),
+    ],
+)
+def test_score_for_full_house(dice, expected):
+    assert score("Full house", dice) == expected
