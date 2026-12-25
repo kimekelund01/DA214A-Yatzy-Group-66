@@ -24,7 +24,7 @@ def score(c, d):  # noqa: C901
     for x in d:
         n[x] = n[x] + 1
     if c == "Ones":
-        return n[1] * 1 #Remove * 1 since multiplying by 1 is redundant.
+        return n[1] * 1  # Remove * 1 since multiplying by 1 is redundant.
     elif c == "Twos":
         return n[2] * 2
     elif c == "Threes":
@@ -45,8 +45,8 @@ def score(c, d):  # noqa: C901
         for v in range(1, 7):
             if n[v] >= 2:
                 p.append(v)
-            #Potential bug: 4 identical dice not allowed as two pairs in yatzy, edge case.
-            if n[v] >= 4: 
+            # Potential bug: 4 identical dice not allowed as two pairs in yatzy, edge case.
+            if n[v] >= 4:
                 p.append(v)
         if len(p) >= 2:
             return p[-1] * 2 + p[-2] * 2
@@ -70,7 +70,7 @@ def score(c, d):  # noqa: C901
             return 20
         return 0
     elif c == "Full house":
-        #Potential bug: 5 identical dice not allowed as full house in yatzy, edge case.
+        # Potential bug: 5 identical dice not allowed as full house in yatzy, edge case.
         if 3 in n and 2 in n or 5 in n:
             return sum(d)
         return 0
@@ -83,15 +83,15 @@ def score(c, d):  # noqa: C901
 
 
 def bonus(u):
-    #Potential bug: a score of 63 OR more should give bonus, edge case.
+    # Potential bug: a score of 63 OR more should give bonus, edge case.
     if u > 63:
         return 50
     return 0
 
 
-#IDENTIFIED CODE SMELLS AN THEIR LINES
+# IDENTIFIED CODE SMELLS AN THEIR LINES
 
-#Mysterious name
+# Mysterious name
 # - [] Poor naming of the categories list
 # - [] c parameter in score funcion
 # - [] d parameter in score function
@@ -101,7 +101,7 @@ def bonus(u):
 # - [] p on line 44
 # - [] u as a prameter in bonus() on line 85
 
-#Magic number
+# Magic number
 # - [] 7 on line 39, represents upper limit for dice sides
 # - [] 2 on line 40, represents minimum amount of dice for pair
 # - [] 4 on line 49
@@ -117,21 +117,21 @@ def bonus(u):
 # - [] 63 on line 87, represents required total score for upper section for bonus
 # - [] 50 on line 88, bonus 50 points
 
-#Duplicated code
+# Duplicated code
 # - [] line 26-37, upper section
 # - [] line 54-63, three and four of a kind
 
-#Long function
+# Long function
 # - [] Score() on line 21 - 82, several responsebilities, check condition
 #      and assign scores upper and lower section
 
-#Comments
+# Comments
 # - [] Redundant comment after renaming of categories list
 # - [] Unclear comment on line 22
 
-#Repeated conditionals
+# Repeated conditionals
 # - [] line 26 - 37, identifies categories
 # - [] Several AND operators on line 65, 69
 
-#Primitive obsession
+# Primitive obsession
 # - []
