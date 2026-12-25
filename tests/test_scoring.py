@@ -147,3 +147,34 @@ def test_upper_score_bonus(upper_score, expected):
 )
 def test_score_for_one_pair(dice, expected):
     assert score("One pair", dice) == expected
+
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([1, 2, 3, 4, 5], 0),
+        ([1, 1, 2, 2, 5], 6),
+        ([2, 2, 3, 3, 5], 10),
+        ([5, 5, 6, 6, 1], 22),
+        ([1, 1, 1, 2, 2], 6),
+        pytest.param(
+            [3, 3, 3, 3, 5], 0,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="bug: four identical dice are incorrectly counted as two pairs"
+            ),
+        ),
+        pytest.param(
+            [4, 4, 4, 4, 4], 0,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="bug: five identical dice are incorrectly counted as two pairs"
+            ),
+        ),
+        ([6, 6, 1, 1, 3], 14),
+        ([1, 1, 6, 6, 3], 14),
+        ([3, 6, 3, 6, 1], 18),
+    ],
+)
+def test_score_for_two_pairs(dice, expected):
+    assert score("Two pairs", dice) == expected
