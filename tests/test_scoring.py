@@ -258,3 +258,32 @@ def test_score_for_large_straight(dice, expected):
 )
 def test_score_for_full_house(dice, expected):
     assert score("Full house", dice) == expected
+
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([1, 2, 3, 4, 5], 15),
+        ([6, 6, 6, 6, 6], 30),
+        ([1, 1, 2, 3, 4], 11),
+        ([2, 3, 4, 5, 6], 20),
+    ],
+)
+def test_score_for_chance(dice, expected):
+    assert score("Chance", dice) == expected
+
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([1, 1, 1, 1, 1], 50),
+        ([6, 6, 6, 6, 6], 50),
+        ([3, 3, 3, 3, 3], 50),
+        ([2, 2, 2, 2, 5], 0),
+        ([4, 4, 4, 5, 5], 0),
+        ([1, 2, 3, 4, 5], 0),
+        ([6, 6, 6, 6, 1], 0),
+    ],
+)
+def test_score_for_yatzy(dice, expected):
+    assert score("Yatzy", dice) == expected
